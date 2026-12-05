@@ -55,3 +55,44 @@ def milestoneCalculator(nifty):
         milestones[t] = year
     return milestones
 
+def calculateAsset(currentPrice, duration):
+    inflationRate = 0.06
+
+    futurePrice = currentPrice * pow(1 + inflationRate, duration)
+
+    months = duration * 12
+    days = duration * 365
+
+    monthlySavings = futurePrice / months
+    dailySavings = futurePrice / days
+
+    return{
+        "Future Price" : futurePrice,
+        "Monthly Savings" : monthlySavings,
+        "Daily Savings" : dailySavings
+    }
+
+def calculateBuyOrInvest(lumpSum, monthlyInvestment, annualRate, duration):
+    monthlyRate = (annualRate / 12) * 0.01
+    months = duration * 12
+
+    lumpSumfutureValue = lumpSum * pow(1 + monthlyRate, months)
+
+    sipFutureValue = calculateFutureSIP(
+        monthlyInvestment, 
+        annualRate, 
+        duration
+    )
+
+    invest = lumpSumfutureValue + sipFutureValue
+    buy = sipFutureValue
+
+    opportunityCost = invest - buy
+
+    return{
+        "Lump Sum Future Value" : lumpSumfutureValue,
+        "Invest" : invest,
+        "Buy" : buy,
+        "Opporunity Cost" : opportunityCost
+    }
+
