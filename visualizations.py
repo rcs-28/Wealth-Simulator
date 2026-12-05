@@ -36,3 +36,40 @@ def wealthComparisonChart(scenarios):
     )
 
     return fig
+
+def goalPlannerChart(currentPrice, result):
+    fig = go.Figure()
+
+    fig.add_trace(go.Bar(
+        x=["Current Asset Price", "Futue Asset Price"],
+        y=[currentPrice, result["futurePrice"]],
+        name="Asset Price"
+    ))
+
+    fig.update_layout(
+        title="Asset Price",
+        xaxis_title="Price Comparison",
+        yaxis_title="Price"
+    )
+
+    return fig
+
+def opportunityCostChart(result):
+    fig = go.Figure()
+
+    fig.add_trace(go.Bar(
+        x=["Buy Now", "Invest Lump Sum"],
+        y=[
+            result["buy"],
+            result["invest"]
+        ],
+        name="Projected Wealth"
+    ))
+
+    fig.update_layout(
+        title="Wealth Comparison",
+        xaxis_title="Scenario",
+        yaxis_title="Projected Wealth"
+    )
+
+    return fig
