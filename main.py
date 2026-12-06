@@ -98,7 +98,7 @@ with tab2:
         "Current Asset Price",
         min_value=1000,
         value=None,
-        placeholder="Currest Asset Price",
+        placeholder="Current Asset Price",
         step=10000
     )
 
