@@ -41,7 +41,7 @@ def goalPlannerChart(currentPrice, result):
     fig = go.Figure()
 
     fig.add_trace(go.Bar(
-        x=["Current Asset Price", "Futue Asset Price"],
+        x=["Current Asset Price", "Future Asset Price"],
         y=[currentPrice, result["futurePrice"]],
         name="Asset Price"
     ))
