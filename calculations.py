@@ -35,9 +35,9 @@ def calculateWealth(monthlyInvestment, duration):
         nifty.append(nifty_wealth)
 
     return {
-        "IdleCash" : idleCash,
-        "FD" : fd,
-        "Nifty" : nifty
+        "idleCash": idleCash,
+        "fd": fd,
+        "nifty": nifty
     }
 
 def milestoneCalculator(nifty):
@@ -67,9 +67,9 @@ def calculateAsset(currentPrice, duration):
     dailySavings = futurePrice / days
 
     return{
-        "Future Price" : futurePrice,
-        "Monthly Savings" : monthlySavings,
-        "Daily Savings" : dailySavings
+        "futurePrice": futurePrice,
+        "monthlySavings": monthlySavings,
+        "dailySavings": dailySavings
     }
 
 def calculateBuyOrInvest(lumpSum, monthlyInvestment, annualRate, duration):
@@ -90,9 +90,8 @@ def calculateBuyOrInvest(lumpSum, monthlyInvestment, annualRate, duration):
     opportunityCost = invest - buy
 
     return{
-        "Lump Sum Future Value" : lumpSumfutureValue,
-        "Invest" : invest,
-        "Buy" : buy,
-        "Opporunity Cost" : opportunityCost
+        "lumpSumfutureValue": lumpSumfutureValue,
+        "invest": invest,
+        "buy": buy,
+        "opportunityCost": opportunityCost
     }
-
