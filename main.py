@@ -17,14 +17,14 @@ from visualizations import (
 
 st.set_page_config(
     page_title="Wealth Planning Simulator",
-    page_icon="💰"
+    page_icon="💰",
     layout="wide"
 )
 
 st.title("Wealth Planning Simulator")
 st.caption("")
 
-currentAge = st.sidebar.slider(
+currentAge = st.sidebar.number_input(
     "Current Age",
     min_value=18,
     max_value=65,
@@ -33,7 +33,7 @@ currentAge = st.sidebar.slider(
     step=1
 )
 
-monthlyInvestment = st.sidebar.slider(
+monthlyInvestment = st.sidebar.number_input(
     "Monthly Savings",
     min_value=0,
     value=None,
